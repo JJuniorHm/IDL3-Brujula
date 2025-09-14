@@ -31,7 +31,7 @@ class _BrujulaVistaEstado extends State<BrujulaVista> {
       setState(() {
         double nuevaDireccion = (modelo.direccion % 360 + 360) % 360;
         double direccionTween = _calcularDireccionTween(_ultimaDireccion, nuevaDireccion);
-        _direccion = (direccionTween % 360 + 360) % 360; // 🔥 siempre entre 0 y 360
+        _direccion = (direccionTween % 360 + 360) % 360;
         _ultimaDireccion = _direccion;
       });
     });
@@ -59,7 +59,7 @@ class _BrujulaVistaEstado extends State<BrujulaVista> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.black26,
       body: Center(
         child: Stack(
           alignment: Alignment.center,
@@ -84,10 +84,10 @@ class _BrujulaVistaEstado extends State<BrujulaVista> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 6,
-                  height: 180,
+                  width: 8,
+                  height: 190,
                   decoration: BoxDecoration(
-                    color: Colors.red,
+                    color: Colors.greenAccent,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -102,10 +102,10 @@ class _BrujulaVistaEstado extends State<BrujulaVista> {
                 decoration: BoxDecoration(
                   color: Colors.grey[900],
                   borderRadius: BorderRadius.circular(50),
-                  border: Border.all(color: Colors.red, width: 1),
+                  border: Border.all(color: Colors.greenAccent, width: 1),
                 ),
                 child: Text(
-                  "${_direccion.toStringAsFixed(0)}° ${_getCardinal(_direccion)}", // 🔥 grados + punto cardinal
+                  "${_direccion.toStringAsFixed(0)}° ${_getCardinal(_direccion)}",
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -131,7 +131,7 @@ class _CompassWheelPainter extends CustomPainter {
     final circlePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 6
-      ..color = Colors.blue;
+      ..color = Colors.greenAccent;
 
     canvas.drawCircle(center, radius, circlePaint);
 
